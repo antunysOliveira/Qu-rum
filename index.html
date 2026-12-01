@@ -78,6 +78,20 @@ button.kpi:hover{background:var(--pan)}
 .pip:hover{transform:translateY(-2px)}
 .day.zero .pip{border-style:dashed}
 @media(pointer:coarse){.pip{width:28px;height:28px}}
+.day.ev-day .pip{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 22px 'Chakra Petch',sans-serif;color:transparent}
+.day.ev-day .pip.on{color:#fff}
+.day.ev-day .pip::before{content:'✓'}
+.day.ev-day .pip:not(.on)::before{color:var(--mut)}
+.day.ev-day .pip:not(.on):hover::before{color:var(--ink)}
+.day.ev-day .dn b{color:var(--c,var(--ink))}
+.day.ev-day .ev-tag{display:block;font-size:10px;font-weight:700;color:var(--c,var(--pri));text-transform:uppercase;letter-spacing:.5px;margin-top:1px}
+.st-chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;border:0;cursor:pointer;letter-spacing:.4px;text-transform:uppercase;color:#fff;white-space:nowrap;min-height:22px;line-height:1.3}
+.st-chip.st-none{background:transparent;color:var(--mut);border:1px dashed var(--line)}
+.st-chip.st-ok{background:var(--ok)}
+.st-chip.st-afk{background:#d4a017}
+.st-chip.st-off{background:var(--mut)}
+.st-chip.st-offline{background:var(--low)}
+.st-chip:hover{filter:brightness(1.1)}
 .lw{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}
 .lw button{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--mut);padding:0;line-height:1;font-size:15px}
 .lw.has span{color:var(--low);font-weight:700}
@@ -186,13 +200,29 @@ textarea.in{padding:10px 12px;min-height:200px;font:14px/1.45 ui-monospace,Menlo
 .ev .ebtn{border:0;background:none;color:var(--mut);padding:4px 6px;border-radius:6px;font-size:14px;cursor:pointer}
 .ev .ebtn:hover{color:var(--ink);background:var(--bg)}
 .ev .elist{display:flex;flex-wrap:wrap;gap:4px}
-.ev .elist li{list-style:none;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.ev .elist li{list-style:none;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
 .ev .elist.empty{color:var(--mut);font-size:13px;padding:6px 0}
 .ev ul{margin:0;padding:0}
 .ev-dlg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;max-height:300px;overflow:auto;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
 .ev-dlg-list label{display:flex;gap:6px;align-items:center;padding:6px 8px;font-size:14px;border-radius:6px;background:var(--bg);cursor:pointer}
 .ev-dlg-list label:hover{background:color-mix(in srgb,var(--pri) 8%,var(--bg))}
 .ev-dlg-list input{width:18px;height:18px;accent-color:var(--pri);flex:none}
+.m-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.m-tools .in{flex:1 1 220px;max-width:360px}
+.m-head{display:grid;grid-template-columns:minmax(0,1fr) 150px 80px 80px 80px;gap:10px;padding:0 10px 8px;border-bottom:2px solid var(--line);color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;align-items:center}
+.m-head div:nth-child(n+3){text-align:right}
+.m-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 80px 80px 80px;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line);border-left:3px solid var(--c,transparent)}
+.m-row:hover{background:var(--pan)}
+.m-who{display:flex;align-items:center;gap:8px;min-width:0}
+.m-who b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-cls{color:var(--mut);font-size:13px}
+.m-num{font:700 17px 'Chakra Petch',sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.m-num.g{color:var(--ok)}.m-num.b{color:var(--low)}
+.m-act{display:flex;gap:4px;justify-content:flex-end}
+.m-act button{border:0;background:none;color:var(--mut);padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14px}
+.m-act button:hover{color:var(--ink);background:var(--bg)}
+.m-act button.dng:hover{color:var(--low)}
+@media(max-width:700px){.m-head,.m-row{grid-template-columns:minmax(0,1fr) 70px 90px}.m-row>:nth-child(2),.m-head>:nth-child(2),.m-row>:nth-child(4),.m-head>:nth-child(4){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div id="root"></div><script type="application/json" id="state">{"title":"Presença de Raid","savedAt":0,"cur":"w1","classes":["Bruxo","Bárbaro","Cacique","Cavaleiro da Morte","Caçador","Ceifador","Encantador","Ladino","Necromante","Xamã"],"weeks":[{"id":"w1","label":"Semana de 23/11","days":[{"n":"Seg","m":6},{"n":"Ter","m":6},{"n":"Qua","m":6},{"n":"Qui","m":6},{"n":"Sex","m":6},{"n":"Sáb","m":6}],"players":[{"id":"mzztv3x","name":"Solaron","cls":"Bruxo","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"q2ng9xs","name":"Clowgirl","cls":"Bruxo","a":[0,4,0,0,0,0],"l":[0,1,0,0,0,0]},{"id":"mnxawju","name":"Wsp","cls":"Bárbaro","a":[6,6,4,0,0,0],"l":[0,3,1,0,0,0]},{"id":"b0jelb6","name":"Liangzzi","cls":"Bárbaro","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"2stsp81","name":"Aodebiao","cls":"Bárbaro","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"0a9kvqh","name":"Uuu","cls":"Bárbaro","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"0vctb8s","name":"Rain","cls":"Bárbaro","a":[6,5,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"rmfx43l","name":"Oldphill","cls":"Bárbaro","a":[0,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"5xcwecc","name":"Crasique","cls":"Cacique","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"6k790a9","name":"Czz","cls":"Cacique","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"i49makh","name":"Leone","cls":"Cacique","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"cx9qoqm","name":"Yagaoxd","cls":"Cacique","a":[5,6,4,0,0,0],"l":[1,0,0,0,0,0]},{"id":"74haja9","name":"Lucasrusso","cls":"Cacique","a":[6,4,3,0,0,0],"l":[0,0,1,0,0,0]},{"id":"czqmdt6","name":"Alifxi","cls":"Cacique","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"7dbrygf","name":"Anttt","cls":"Cacique","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"zno6eix","name":"Maranata","cls":"Cacique","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"jcdsd75","name":"Youla","cls":"Cacique","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"k47pl25","name":"Kaguhia","cls":"Cacique","a":[0,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"qeawdh4","name":"Sun","cls":"Cacique","a":[6,0,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"6xpyril","name":"Natuamae","cls":"Cacique","a":[0,4,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"6yv0qwv","name":"Xxyukioxxx","cls":"Cacique","a":[0,0,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"yj3a8km","name":"Centablg","cls":"Cavaleiro da Morte","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"0mlnfo0","name":"Cmkaxah","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,1,0,0,0,0]},{"id":"ejg1jvm","name":"Exeggcute","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"3ljbste","name":"Horonvil","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"zwjtuff","name":"Lingyoo","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"m3pe3di","name":"Novodk","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"gdhtwmb","name":"Swqs","cls":"Cavaleiro da Morte","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"jpx19z2","name":"Luanbodao","cls":"Caçador","a":[6,6,4,0,0,0],"l":[0,0,1,0,0,0]},{"id":"m2ljfe9","name":"Plzinxx","cls":"Caçador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"k61cke2","name":"Megicula","cls":"Ceifador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"eye3j9k","name":"Manocais","cls":"Ceifador","a":[2,6,4,0,0,0],"l":[2,6,4,0,0,0]},{"id":"ltyltnm","name":"Brutaly","cls":"Ceifador","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"10n76dv","name":"Necalli","cls":"Ceifador","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"4b5ungu","name":"Langres","cls":"Ceifador","a":[3,6,0,0,0,0],"l":[0,3,0,0,0,0]},{"id":"htjqozd","name":"Fatuo","cls":"Encantador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"wyqu7ei","name":"Luhhdj","cls":"Encantador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"hoygu4x","name":"Oxuum","cls":"Encantador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"1tgae4u","name":"Voidcloth","cls":"Encantador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"ejent6f","name":"Welliton","cls":"Encantador","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"c3mf39j","name":"Maciel","cls":"Encantador","a":[6,6,3,0,0,0],"l":[0,1,1,0,0,0]},{"id":"n9kbht9","name":"Akkk","cls":"Encantador","a":[6,6,0,0,0,0],"l":[0,1,0,0,0,0]},{"id":"dlkxhtj","name":"Adestraelf","cls":"Encantador","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"3hkhj7v","name":"Favor","cls":"Encantador","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"44t3lju","name":"Honggee","cls":"Encantador","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"bdr9r1l","name":"Kuudere","cls":"Encantador","a":[0,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"vwfnxwh","name":"Hybfff","cls":"Encantador","a":[2,6,0,0,0,0],"l":[2,2,0,0,0,0]},{"id":"g2h8usm","name":"Spoikaboga","cls":"Encantador","a":[0,5,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"z727uu7","name":"Texto","cls":"Encantador","a":[0,5,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"96oc7zw","name":"Vvvvvv","cls":"Encantador","a":[4,0,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"cbg6cgx","name":"Godhell","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"0ciuc5d","name":"Joones","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"stl9h9g","name":"Onehitwin","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"fyb5ajh","name":"Shadowkat","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"e6y776r","name":"Taitus","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"owf6hmk","name":"Tigrez","cls":"Ladino","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"n9w91de","name":"Matosay","cls":"Ladino","a":[5,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"k2j1y2t","name":"Capeta","cls":"Ladino","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"eu3zpsg","name":"Atm","cls":"Ladino","a":[6,5,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"28bsyu5","name":"Kazulixo","cls":"Ladino","a":[0,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"aewmzz2","name":"Reativo","cls":"Ladino","a":[5,4,0,0,0,0],"l":[0,1,0,0,0,0]},{"id":"fsxea9d","name":"Fardais","cls":"Ladino","a":[0,0,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"rwr2zg4","name":"Herbertyx","cls":"Necromante","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"9b4639s","name":"Lingboo","cls":"Necromante","a":[6,6,0,0,0,0],"l":[1,3,0,0,0,0]},{"id":"rrg28ph","name":"Mlkdopo","cls":"Necromante","a":[6,6,0,0,0,0],"l":[1,3,0,0,0,0]},{"id":"hejslcv","name":"Angelicais","cls":"Necromante","a":[6,6,0,0,0,0],"l":[1,1,0,0,0,0]},{"id":"h6bknd4","name":"Donkja","cls":"Necromante","a":[2,6,0,0,0,0],"l":[1,1,0,0,0,0]},{"id":"if2dev1","name":"Necatrom","cls":"Necromante","a":[0,6,0,0,0,0],"l":[0,2,0,0,0,0]},{"id":"7jo09sv","name":"Xamaxxx","cls":"Xamã","a":[6,6,4,0,0,0],"l":[1,2,0,0,0,0]},{"id":"onyzsnj","name":"Mengpo","cls":"Xamã","a":[6,6,4,0,0,0],"l":[0,0,1,0,0,0]},{"id":"vtxz81u","name":"Cronos","cls":"Xamã","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"dwynexs","name":"Gank","cls":"Xamã","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"3ubmpjl","name":"Riquellx","cls":"Xamã","a":[6,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"pbakaly","name":"Caloteira","cls":"Xamã","a":[5,6,4,0,0,0],"l":[2,0,0,0,0,0]},{"id":"sq5z162","name":"Ginny","cls":"Xamã","a":[5,6,4,0,0,0],"l":[0,0,0,0,0,0]},{"id":"mwa8mrx","name":"Kingtroup","cls":"Xamã","a":[5,6,3,0,0,0],"l":[1,0,0,0,0,0]},{"id":"py7wn52","name":"Cunhatan","cls":"Xamã","a":[6,6,0,0,0,0],"l":[0,1,0,0,0,0]},{"id":"r485k7f","name":"Inory","cls":"Xamã","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"f4vmn17","name":"Mruu","cls":"Xamã","a":[6,6,0,0,0,0],"l":[0,0,0,0,0,0]},{"id":"2ppxiin","name":"Sherry","cls":"Xamã","a":[3,6,0,0,0,0],"l":[1,1,0,0,0,0]},{"id":"i3g517n","name":"Acuragay","cls":"Xamã","a":[2,6,0,0,0,0],"l":[2,6,0,0,0,0]},{"id":"axd2a1h","name":"Deusanegra","cls":"Xamã","a":[3,0,4,0,0,0],"l":[1,0,3,0,0,0]}]}]}</script><script id="app">
 {
@@ -238,6 +268,7 @@ document.getElementById('root').innerHTML=`
   <button class="tab" data-a="tab" data-v="pres" role="tab" aria-selected="true">Presença</button>
   <button class="tab" data-a="tab" data-v="rank" role="tab" aria-selected="false">Rank</button>
   <button class="tab" data-a="tab" data-v="lanc" role="tab" aria-selected="false">Lançar presença</button>
+  <button class="tab" data-a="tab" data-v="mem" role="tab" aria-selected="false">Membros</button>
  </nav>
  <section class="view" id="v-pres" role="tabpanel">
   <section class="kpis" id="kpis" aria-label="Resumo da semana"></section>
@@ -254,6 +285,7 @@ document.getElementById('root').innerHTML=`
  </section>
  <section class="view" id="v-rank" role="tabpanel" hidden><div id="rank"></div></section>
  <section class="view" id="v-lanc" role="tabpanel" hidden><div id="lanc"></div></section>
+ <section class="view" id="v-mem" role="tabpanel" hidden><div id="mem"></div></section>
 </main>
 <div id="ov" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -265,9 +297,13 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 function rowHTML(p,w){
  const c=ccol(p.cls),P=pres(p),T=tot(w),L=lows(p),pc=T?Math.round(P/T*100):0;
  const days=w.days.map((d,di)=>{
-  const a=p.a[di]||0,l=p.l[di]||0;let pips='';
-  for(let i=0;i<d.m;i++)pips+=`<button class="pip${i<a?' on':''}" data-a="pip" data-d="${di}" data-i="${i}" aria-label="${esc(d.n)}, raid ${i+1}" aria-pressed="${i<a}"></button>`;
-  return `<div class="day${a===0?' zero':''}"><button class="dn" data-a="dayall" data-d="${di}" title="Marcar ou limpar todas de ${esc(d.n)}">${esc(d.n)} <b>${a}/${d.m}</b></button><div class="pips">${pips}</div><div class="lw${l?' has':''}"><button data-a="lowm" data-d="${di}" aria-label="Menos um baixo em ${esc(d.n)}">−</button><span>baixo ${l}</span><button data-a="lowp" data-d="${di}" aria-label="Mais um baixo em ${esc(d.n)}">+</button></div></div>`}).join('');
+  const a=p.a[di]||0,l=p.l[di]||0,isEv=d.kind==='event';
+  let pips;
+  if(isEv){pips=`<button class="pip${a?' on':''}" data-a="pip" data-d="${di}" data-i="0" aria-label="${esc(d.n)} — ${a?'presente':'ausente'}" aria-pressed="${!!a}"></button>`}
+  else{pips='';for(let i=0;i<d.m;i++)pips+=`<button class="pip${i<a?' on':''}" data-a="pip" data-d="${di}" data-i="${i}" aria-label="${esc(d.n)}, raid ${i+1}" aria-pressed="${i<a}"></button>`}
+  const st=(p.st||[])[di]||null,stLbl={ok:'OK',afk:'AFK',off:'Off',offline:'Offline'}[st]||'—';
+  const dnLbl=isEv?`${esc(d.n)}${d.name?' <span class="ev-tag">'+esc(d.name)+'</span>':''} <b>${a?'✓':'—'}</b>`:`${esc(d.n)} <b>${a}/${d.m}</b>`;
+  return `<div class="day${isEv?' ev-day':''}${a===0?' zero':''}"><button class="dn" data-a="dayall" data-d="${di}" title="${isEv?'Marcar ou desmarcar presença':'Marcar ou limpar todas'} de ${esc(d.n)}">${dnLbl}</button><div class="pips">${pips}</div><button class="st-chip ${st?'st-'+st:'st-none'}" data-a="st" data-d="${di}" title="Status: ${stLbl} (clique para mudar)">${stLbl}</button><div class="lw${l?' has':''}"><button data-a="lowm" data-d="${di}" aria-label="Menos um baixo em ${esc(d.n)}">−</button><span>baixo ${l}</span><button data-a="lowp" data-d="${di}" aria-label="Mais um baixo em ${esc(d.n)}">+</button></div></div>`}).join('');
  return `<div class="row${L?' warn':''}" data-id="${esc(p.id)}" style="--c:${c}"><div class="who"><input class="nm" value="${esc(p.name)}" aria-label="Nome do jogador" maxlength="40"><span class="cl">${cicon(p.cls)}${esc(p.cls)}</span></div><div class="days">${days}</div><div class="sum"><b class="${pc===100?'full':pc<50?'bad':''}">${pc}%</b><small>${P}/${T} raids</small><span class="meter"><i style="width:${pc}%"></i></span>${L?`<span class="badge">Baixo ${L}×</span>`:''}</div><button class="more" data-a="edit" aria-label="Editar ${esc(p.name)}">⋯</button></div>`;
 }
 function shown(w){
@@ -323,7 +359,7 @@ function weekDates(w){const m=String(w.label||'').match(/(\d{1,2})\/(\d{1,2})(?:
 function sameDay(a,b){return !!(a&&b)&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
 function findWeekForDate(dt){for(const w of S.weeks){const dts=weekDates(w);if(!dts)continue;const i=dts.findIndex(d=>sameDay(d,dt));if(i>=0)return{wk:w.id,day:i}}return null}
 function renderLp(){
- const el=$('#lanc'),L=ui.lp,w=S.weeks.find(x=>x.id===L.wk)||W();
+ const el=$('#lanc'),L=ui.lp;L.wk=ui.wk;const w=W();
  if(!w.days[L.day])L.day=0;
  const dts=weekDates(w),selDate=dts?dts[L.day]:null;
  if(!L.ym){const d=selDate||new Date();L.ym={y:d.getFullYear(),m:d.getMonth()}}
@@ -347,6 +383,7 @@ function renderLp(){
  const canApply=hits.length&&selDate;
  const applyLbl=!selDate?'Escolha um dia':L.kind==='raid'?`Aplicar raid em ${w.days[L.day].n} (${hits.length} presentes · ${absent} faltas)`:`Registrar evento em ${w.days[L.day].n} (${hits.length} presentes)`;
  el.innerHTML=`<div class="lp-wrap"><div class="lp-form">
+  <label style="display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px"><span>Semana · ${w.players.length} membros</span><select class="in" data-a="lpwk" style="font-size:16px;font-weight:600">${S.weeks.map(x=>`<option value="${esc(x.id)}"${x.id===w.id?' selected':''}>${esc(x.label)}</option>`).join('')}</select></label>
   <div class="cal-nav"><button data-a="calprev" aria-label="Mês anterior">‹</button><h4>${monthLbl}</h4><button data-a="calnext" aria-label="Próximo mês">›</button><button class="btn sm" data-a="caltoday" style="margin-left:4px">Hoje</button></div>
   <div class="cal-grid">${heads}${cellsHTML}</div>
   <div class="lp-sel">${selInfo}</div>
@@ -368,36 +405,56 @@ function lpApply(){
  if(!hits.length)return toast('Nenhum nome bateu com a lista — confira a grafia');
  const hitIds=new Set(hits.map(p=>p.id));
  commit(()=>{
-  if(L.kind==='raid'){w.players.forEach(p=>{p.a[L.day]=hitIds.has(p.id)?d.m:0})}
-  else{const name=(L.name||'').trim()||`Evento ${w.events.filter(ev=>ev.day===L.day).length+1}`;w.events.push({id:uid(),day:L.day,name,present:[...hitIds]})}
+  if(L.kind==='raid'){if(d.kind!=='raid'){d.kind='raid';if(d.m<2)d.m=6}d.name='';const M=d.m;w.players.forEach(p=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);p.a[L.day]=hitIds.has(p.id)?M:0;p.st[L.day]=hitIds.has(p.id)?'ok':'offline'})}
+  else{const name=(L.name||'').trim();d.kind='event';d.m=1;d.name=name;w.players.forEach(p=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);p.a[L.day]=hitIds.has(p.id)?1:0;p.st[L.day]=hitIds.has(p.id)?'ok':'offline'});const present=[...hitIds],status={};present.forEach(id=>{status[id]='ok'});w.events.push({id:uid(),day:L.day,name:name||`Evento ${w.events.filter(ev=>ev.day===L.day).length+1}`,present,status})}
  });
  L.txt='';L.name='';
  toast(L.kind==='raid'?`Raid aplicada em ${d.n}: ${hits.length} presentes, ${w.players.length-hits.length} faltas`:`Evento "${(L.name||'').trim()||'Evento'}" registrado em ${d.n}: ${hits.length} presentes`);
+}
+function renderMembers(){
+ const el=$('#mem'),members=allMembers();
+ const stats=new Map(rankData().map(r=>[norm(r.name),r]));
+ const q=norm(ui.mq||'');
+ const filtered=q?members.filter(m=>norm(m.name).includes(q)):members;
+ const rows=filtered.map(m=>{const s=stats.get(norm(m.name))||{pc:0,E:0,wks:0};const pc=Math.round(s.pc);return `<div class="m-row" style="--c:${ccol(m.cls)}"><div class="m-who">${cicon(m.cls)}<b>${esc(m.name)}</b></div><div class="m-cls">${esc(m.cls)}</div><div class="m-num ${pc>=90?'g':pc<50?'b':''}">${pc}%</div><div class="m-num">${s.E||0}</div><div class="m-act"><button data-a="memedit" data-id="${esc(m.id)}" title="Editar">✎</button><button class="dng" data-a="memdel" data-id="${esc(m.id)}" title="Remover da guild">×</button></div></div>`}).join('');
+ el.innerHTML=`<div class="m-tools"><input class="in" id="mq" type="search" placeholder="Buscar membro" value="${esc(ui.mq||'')}"><span style="color:var(--mut);font-size:14px">${members.length} membros${q?` · ${filtered.length} na busca`:''}</span><span style="flex:1"></span><button class="btn pri" data-a="memadd">+ Membro</button></div><div class="m-head"><div>Nome</div><div>Classe</div><div>Raid %</div><div>Eventos</div><div></div></div>${rows||'<p class="hint" style="padding:20px;text-align:center">Nenhum membro cadastrado.</p>'}`;
+}
+function memberDlg(m){
+ const isNew=!m;
+ openDlg(`<h2>${isNew?'Novo membro':'Editar membro'}</h2><label class="fld">Nome<input class="in" id="mn" value="${esc(m?m.name:'')}" maxlength="40" autocomplete="off"></label><label class="fld">Classe<input class="in" id="mc" list="dcls" value="${esc(m?m.cls:'')}" maxlength="40" autocomplete="off" placeholder="Escolha ou digite uma nova"></label>${isNew?'<p class="hint">Vai ser adicionado em todas as semanas com presença zerada.</p>':'<p class="hint">Alteração se aplica em todas as semanas.</p>'}<div class="dact">${isNew?'':'<button class="btn dng" id="mdel">Remover</button>'}<span class="sp"></span><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="mok">${isNew?'Adicionar':'Salvar'}</button></div>`,r=>{
+  const ok=()=>{const n=$('#mn',r).value.trim(),c=$('#mc',r).value.trim();if(!n)return toast('Coloque um nome');if(!c)return toast('Escolha a classe');const cc=matchCls(c);
+   commit(()=>{if(!S.classes.includes(cc))S.classes.push(cc);if(isNew){if(allMembers().some(x=>norm(x.name)===norm(n)))return toast(`Já existe membro "${n}"`);addMemberAllWeeks(n,cc)}else updateMemberAllWeeks(m.id,n,cc)});closeDlg();toast(isNew?`${n} adicionado em ${S.weeks.length} semana(s)`:'Membro atualizado')};
+  $('#mok',r).onclick=ok;r.querySelectorAll('#mn,#mc').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')ok()}));
+  if(!isNew)$('#mdel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}commit(()=>removeMemberAllWeeks(m.id));closeDlg();toast(`${m.name} removido da guild — Ctrl+Z desfaz`)};
+ });
 }
 function renderEvents(){
  const el=$('#events'),w=W(),dts=weekDates(w);
  const byDay=w.days.map((_,i)=>w.events.filter(ev=>ev.day===i));
  const total=w.events.length;
- const blocks=w.days.map((d,di)=>{const evs=byDay[di];if(!evs.length)return'';const dt=dts?dts[di]:null;const lbl=dt?`${d.n} · ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`:d.n;return `<h4 style="font:700 15px 'Chakra Petch',sans-serif;margin:16px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px">${esc(lbl)}</h4><div class="ev-grid">${evs.map(ev=>{const presentP=ev.present.map(id=>w.players.find(p=>p.id===id)).filter(Boolean);return `<article class="ev"><header><b>${esc(ev.name)}</b><span class="ed">${presentP.length}/${w.players.length}</span><button class="ebtn" data-a="evedit" data-id="${esc(ev.id)}" title="Editar">✎</button><button class="ebtn" data-a="evdel" data-id="${esc(ev.id)}" title="Remover">×</button></header>${presentP.length?`<ul class="elist">${presentP.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt')).map(p=>`<li style="border-left:3px solid ${ccol(p.cls)}">${esc(p.name)}</li>`).join('')}</ul>`:'<div class="elist empty">Ninguém marcado</div>'}</article>`}).join('')}</div>`}).join('');
+ const stAbbr={ok:'OK',afk:'AFK',off:'OFF'};
+ const blocks=w.days.map((d,di)=>{const evs=byDay[di];if(!evs.length)return'';const dt=dts?dts[di]:null;const lbl=dt?`${d.n} · ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`:d.n;return `<h4 style="font:700 15px 'Chakra Petch',sans-serif;margin:16px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px">${esc(lbl)}</h4><div class="ev-grid">${evs.map(ev=>{const presentP=ev.present.map(id=>w.players.find(p=>p.id===id)).filter(Boolean);return `<article class="ev"><header><b>${esc(ev.name)}</b><span class="ed">${presentP.length}/${w.players.length}</span><button class="ebtn" data-a="evedit" data-id="${esc(ev.id)}" title="Editar">✎</button><button class="ebtn" data-a="evdel" data-id="${esc(ev.id)}" title="Remover">×</button></header>${presentP.length?`<ul class="elist">${presentP.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt')).map(p=>{const st=ev.status?.[p.id]||'ok';return `<li style="border-left:3px solid ${ccol(p.cls)};padding:3px 4px 3px 8px"><span>${esc(p.name)}</span> <button class="st-chip st-${st}" data-a="evst" data-eid="${esc(ev.id)}" data-pid="${esc(p.id)}" title="Status: ${stAbbr[st]} (clique para mudar)" style="font-size:9px;padding:2px 6px;min-height:0">${stAbbr[st]}</button></li>`}).join('')}</ul>`:'<div class="elist empty">Ninguém marcado</div>'}</article>`}).join('')}</div>`}).join('');
  el.innerHTML=`<section class="evsec"><header><h3>Eventos da semana</h3><span class="gm">${total} ${total===1?'evento registrado':'eventos registrados'}</span><button class="btn sm" data-a="evadd">+ Evento manual</button></header>${blocks||'<p class="hint">Nenhum evento registrado nesta semana. Use a aba Lançar presença pra adicionar.</p>'}</section>`;
 }
 function eventDlg(ev){
  const w=W(),isNew=!ev;
- const cur=ev||{id:uid(),day:0,name:'',present:[]};
+ const cur=ev||{id:uid(),day:0,name:'',present:[],status:{}};
  const presentSet=new Set(cur.present);
+ const curStatus=cur.status||{};
  const sorted=[...w.players].sort((a,b)=>a.cls.localeCompare(b.cls,'pt')||a.name.localeCompare(b.name,'pt'));
+ const stOpts=st=>['ok','afk','off'].map(v=>`<option value="${v}"${v===st?' selected':''}>${{ok:'OK',afk:'AFK',off:'OFF'}[v]}</option>`).join('');
  openDlg(`<h2>${isNew?'Novo evento':'Editar evento'}</h2>
   <label class="fld">Nome<input class="in" id="en" value="${esc(cur.name)}" maxlength="40" placeholder="GvG, MC..."></label>
   <label class="fld">Dia<select class="in" id="ed">${w.days.map((d,i)=>`<option value="${i}"${i===cur.day?' selected':''}>${esc(d.n)}</option>`).join('')}</select></label>
   <h3>Presentes <small style="font-weight:400;color:var(--mut)" id="ec">(${cur.present.length}/${w.players.length})</small></h3>
   <div class="lp-row" style="gap:6px;margin-bottom:8px"><button class="btn sm" id="eall" type="button">Marcar todos</button><button class="btn sm" id="enone" type="button">Limpar</button></div>
-  <div class="ev-dlg-list" id="el">${sorted.map(p=>`<label style="border-left:3px solid ${ccol(p.cls)}"><input type="checkbox" value="${esc(p.id)}"${presentSet.has(p.id)?' checked':''}>${esc(p.name)}</label>`).join('')}</div>
+  <div class="ev-dlg-list" id="el">${sorted.map(p=>{const chk=presentSet.has(p.id),st=curStatus[p.id]||'ok';return `<label style="border-left:3px solid ${ccol(p.cls)};justify-content:space-between"><span style="display:flex;gap:6px;align-items:center;min-width:0;overflow:hidden"><input type="checkbox" value="${esc(p.id)}"${chk?' checked':''}><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span></span><select class="in" data-pid="${esc(p.id)}" style="min-height:28px;padding:0 4px;font-size:12px;width:62px"${chk?'':' disabled'}>${stOpts(st)}</select></label>`}).join('')}</div>
   <div class="dact">${isNew?'':'<button class="btn dng" id="edel">Remover</button>'}<span class="sp"></span><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="eok">${isNew?'Criar':'Salvar'}</button></div>`,r=>{
-  const upd=()=>$('#ec',r).textContent=`(${r.querySelectorAll('#el input:checked').length}/${w.players.length})`;
-  $('#el',r).addEventListener('change',upd);
-  $('#eall',r).onclick=()=>{r.querySelectorAll('#el input').forEach(c=>c.checked=true);upd()};
-  $('#enone',r).onclick=()=>{r.querySelectorAll('#el input').forEach(c=>c.checked=false);upd()};
-  $('#eok',r).onclick=()=>{const name=$('#en',r).value.trim()||'Evento',day=+$('#ed',r).value,present=[...r.querySelectorAll('#el input:checked')].map(c=>c.value);commit(()=>{if(isNew)w.events.push({id:cur.id,day,name,present});else{Object.assign(ev,{name,day,present})}});closeDlg();toast(isNew?`Evento "${name}" criado`:'Evento atualizado')};
+  const upd=()=>$('#ec',r).textContent=`(${r.querySelectorAll('#el input[type=checkbox]:checked').length}/${w.players.length})`;
+  $('#el',r).addEventListener('change',e=>{if(e.target.type==='checkbox'){const sel=e.target.closest('label').querySelector('select');if(sel)sel.disabled=!e.target.checked}upd()});
+  $('#eall',r).onclick=()=>{r.querySelectorAll('#el input[type=checkbox]').forEach(c=>{c.checked=true;const sel=c.closest('label').querySelector('select');if(sel)sel.disabled=false});upd()};
+  $('#enone',r).onclick=()=>{r.querySelectorAll('#el input[type=checkbox]').forEach(c=>{c.checked=false;const sel=c.closest('label').querySelector('select');if(sel)sel.disabled=true});upd()};
+  $('#eok',r).onclick=()=>{const name=$('#en',r).value.trim()||'Evento',day=+$('#ed',r).value;const present=[],status={};r.querySelectorAll('#el label').forEach(lb=>{const cb=lb.querySelector('input[type=checkbox]'),sel=lb.querySelector('select');if(cb.checked){present.push(cb.value);status[cb.value]=sel.value}});commit(()=>{if(isNew)w.events.push({id:cur.id,day,name,present,status});else Object.assign(ev,{name,day,present,status})});closeDlg();toast(isNew?`Evento "${name}" criado`:'Evento atualizado')};
   if(!isNew)$('#edel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id)});closeDlg();toast(`Evento "${ev.name}" removido — Ctrl+Z desfaz`)};
  });
 }
@@ -416,7 +473,7 @@ function render(){
  $('#wk').innerHTML=S.weeks.map(x=>`<option value="${esc(x.id)}"${x.id===w.id?' selected':''}>${esc(x.label)}</option>`).join('');
  $('#meta').textContent=`${n} jogadores · `+w.days.map(d=>`${d.n} ${d.m} raids`).join(' · ');
  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===ui.tab));
- $('#v-pres').hidden=ui.tab!=='pres';$('#v-rank').hidden=ui.tab!=='rank';$('#v-lanc').hidden=ui.tab!=='lanc';
+ $('#v-pres').hidden=ui.tab!=='pres';$('#v-rank').hidden=ui.tab!=='rank';$('#v-lanc').hidden=ui.tab!=='lanc';$('#v-mem').hidden=ui.tab!=='mem';
  if(ui.tab==='pres'){
   const P=w.players.reduce((a,p)=>a+pres(p),0),mx=n*T,pc=mx?Math.round(P/mx*100):0;
   const full=w.players.filter(p=>pres(p)===T).length,warnN=w.players.filter(p=>lows(p)>0).length,lowT=w.players.reduce((a,p)=>a+lows(p),0);
@@ -430,6 +487,7 @@ function render(){
  }
  else if(ui.tab==='rank')renderRank();
  else if(ui.tab==='lanc'){if(!S.weeks.some(x=>x.id===ui.lp.wk))ui.lp.wk=ui.wk;renderLp()}
+ else if(ui.tab==='mem')renderMembers();
  renderStatus();
 }
 
@@ -486,10 +544,12 @@ function clean(o){
  if(!o||!Array.isArray(o.weeks)||!o.weeks.length)throw new Error('formato');
  const num=(v,mx)=>Math.max(0,Math.min(mx,Math.round(+v||0)));
  const weeks=o.weeks.map(w=>{
-  const days=(Array.isArray(w.days)?w.days:[]).map(d=>({n:String(d.n||'Dia').slice(0,12),m:num(d.m,20)||1}));
-  const players=(Array.isArray(w.players)?w.players:[]).map(p=>({id:String(p.id||uid()),name:String(p.name||'?').slice(0,40),cls:String(p.cls||'Sem classe').slice(0,40),a:days.map((d,i)=>num((p.a||[])[i],d.m)),l:days.map((d,i)=>num((p.l||[])[i],99))}));
+  const days=(Array.isArray(w.days)?w.days:[]).map(d=>{const kind=d.kind==='event'?'event':'raid';return{n:String(d.n||'Dia').slice(0,12),m:kind==='event'?1:(num(d.m,20)||1),kind,name:d.name?String(d.name).slice(0,40):''}});
+  const stSet=new Set(['ok','afk','off','offline']);
+  const players=(Array.isArray(w.players)?w.players:[]).map(p=>({id:String(p.id||uid()),name:String(p.name||'?').slice(0,40),cls:String(p.cls||'Sem classe').slice(0,40),a:days.map((d,i)=>num((p.a||[])[i],d.m)),l:days.map((d,i)=>num((p.l||[])[i],99)),st:days.map((_,i)=>{const v=(p.st||[])[i];return stSet.has(v)?v:null})}));
   const pids=new Set(players.map(p=>p.id));
-  let events=Array.isArray(w.events)?w.events.map(ev=>({id:String(ev.id||uid()),day:num(ev.day,days.length-1),name:String(ev.name||'Evento').slice(0,40),present:(Array.isArray(ev.present)?ev.present:[]).map(String).filter(id=>pids.has(id))})):[];
+  const evSt=new Set(['ok','afk','off']);
+  let events=Array.isArray(w.events)?w.events.map(ev=>{const present=(Array.isArray(ev.present)?ev.present:[]).map(String).filter(id=>pids.has(id));const status={};const src=ev.status||{};present.forEach(id=>{const v=src[id];status[id]=evSt.has(v)?v:'ok'});return{id:String(ev.id||uid()),day:num(ev.day,days.length-1),name:String(ev.name||'Evento').slice(0,40),present,status}}):[];
   if(!events.length&&Array.isArray(w.days)){w.days.forEach((d,di)=>{const em=+d.em||0;for(let i=0;i<em;i++){const present=(w.players||[]).filter(p=>(+(p.e||[])[di]||0)>i).map(p=>String(p.id)).filter(id=>pids.has(id));events.push({id:uid(),day:di,name:`Evento ${i+1}`,present})}})}
   return{id:String(w.id||uid()),label:String(w.label||'Semana').slice(0,60),days,players,events};
  }).filter(w=>w.days.length);
@@ -498,12 +558,29 @@ function clean(o){
 }
 function normWeek(w){
  if(!Array.isArray(w.events)){w.events=[];w.days.forEach((d,di)=>{const em=+d.em||0;for(let i=0;i<em;i++){const present=w.players.filter(p=>(+(p.e||[])[di]||0)>i).map(p=>p.id);w.events.push({id:uid(),day:di,name:`Evento ${i+1}`,present})}})}
- w.days.forEach(d=>{delete d.em});
- w.players.forEach(p=>{delete p.e;if(!Array.isArray(p.a)||p.a.length!==w.days.length)p.a=w.days.map(()=>0);if(!Array.isArray(p.l)||p.l.length!==w.days.length)p.l=w.days.map(()=>0)});
+ w.days.forEach(d=>{delete d.em;if(d.kind!=='event')d.kind='raid';if(d.kind==='event')d.m=1;if(d.name==null)d.name=''});
+ w.players.forEach(p=>{delete p.e;if(!Array.isArray(p.a)||p.a.length!==w.days.length)p.a=w.days.map(()=>0);if(!Array.isArray(p.l)||p.l.length!==w.days.length)p.l=w.days.map(()=>0);if(!Array.isArray(p.st)||p.st.length!==w.days.length)p.st=w.days.map(()=>null)});
  const pids=new Set(w.players.map(p=>p.id));
- w.events.forEach(ev=>{if(!Array.isArray(ev.present))ev.present=[];ev.present=ev.present.filter(id=>pids.has(id));if(ev.day==null||ev.day<0||ev.day>=w.days.length)ev.day=0;if(!ev.id)ev.id=uid();if(ev.name==null)ev.name='Evento'});
+ w.events.forEach(ev=>{if(!Array.isArray(ev.present))ev.present=[];ev.present=ev.present.filter(id=>pids.has(id));if(ev.day==null||ev.day<0||ev.day>=w.days.length)ev.day=0;if(!ev.id)ev.id=uid();if(ev.name==null)ev.name='Evento';if(!ev.status||typeof ev.status!=='object')ev.status={};ev.present.forEach(id=>{if(!['ok','afk','off'].includes(ev.status[id]))ev.status[id]='ok'});Object.keys(ev.status).forEach(id=>{if(!ev.present.includes(id))delete ev.status[id]})});
 }
 S.weeks.forEach(normWeek);
+function unifyMemberIds(){
+ const canon=new Map();
+ S.weeks.forEach(w=>{
+  const remap=new Map();
+  w.players.forEach(p=>{const k=norm(p.name);if(!canon.has(k))canon.set(k,p.id);const cid=canon.get(k);if(cid!==p.id){remap.set(p.id,cid);p.id=cid}});
+  w.events.forEach(ev=>{ev.present=[...new Set(ev.present.map(id=>remap.get(id)||id))]});
+ });
+}
+unifyMemberIds();
+function allMembers(){
+ const m=new Map();
+ S.weeks.forEach(w=>w.players.forEach(p=>{if(!m.has(p.id))m.set(p.id,{id:p.id,name:p.name,cls:p.cls})}));
+ return[...m.values()].sort((a,b)=>a.cls.localeCompare(b.cls,'pt')||a.name.localeCompare(b.name,'pt'));
+}
+function addMemberAllWeeks(name,cls){const id=uid();S.weeks.forEach(w=>{if(w.players.some(p=>p.id===id))return;w.players.push({id,name,cls,a:w.days.map(()=>0),l:w.days.map(()=>0),st:w.days.map(()=>null)})});return id}
+function updateMemberAllWeeks(id,name,cls){S.weeks.forEach(w=>{w.players.forEach(p=>{if(p.id===id){p.name=name;p.cls=cls}})})}
+function removeMemberAllWeeks(id){S.weeks.forEach(w=>{w.players=w.players.filter(p=>p.id!==id);w.events.forEach(ev=>{ev.present=ev.present.filter(x=>x!==id)})})}
 
 let lastF=null;
 function openDlg(html,init){lastF=document.activeElement;const d=$('#dlg');d.innerHTML=html;$('#ov').hidden=false;init&&init(d);const f=d.querySelector('input:not([type=radio]):not([type=checkbox]):not([type=file]),textarea');(f||d.querySelector('.pri')||d).focus()}
@@ -512,32 +589,33 @@ $('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')closeDlg()});
 
 function playerDlg(p,cls){
  const w=W();
- openDlg(`<h2>${p?'Editar jogador':'Novo jogador'}</h2><label class="fld">Nome<input class="in" id="pn" value="${esc(p?p.name:'')}" maxlength="40" autocomplete="off"></label><label class="fld">Classe<input class="in" id="pc" list="dcls" value="${esc(p?p.cls:(cls||''))}" maxlength="40" autocomplete="off" placeholder="Escolha ou digite uma nova"></label>${p?'':`<label class="opt"><input type="checkbox" id="pf"> Já marcar presença em todas as raids da semana</label>`}<div class="dact">${p?'<button class="btn dng" id="pdel">Remover</button><span class="sp"></span>':''}<button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="pok">${p?'Salvar':'Adicionar'}</button></div>`,r=>{
+ openDlg(`<h2>${p?'Editar membro':'Novo membro'}</h2><label class="fld">Nome<input class="in" id="pn" value="${esc(p?p.name:'')}" maxlength="40" autocomplete="off"></label><label class="fld">Classe<input class="in" id="pc" list="dcls" value="${esc(p?p.cls:(cls||''))}" maxlength="40" autocomplete="off" placeholder="Escolha ou digite uma nova"></label>${p?'<p class="hint">Alteração se aplica em todas as semanas.</p>':'<p class="hint">Vai ser adicionado em todas as semanas com presença zerada.</p>'}${p?'':`<label class="opt"><input type="checkbox" id="pf"> Marcar presença total nesta semana</label>`}<div class="dact">${p?'<button class="btn dng" id="pdel">Remover da guild</button><span class="sp"></span>':''}<button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="pok">${p?'Salvar':'Adicionar'}</button></div>`,r=>{
   const ok=()=>{const n=$('#pn',r).value.trim(),c=$('#pc',r).value.trim();if(!n)return toast('Coloque um nome');if(!c)return toast('Escolha a classe');const cc=matchCls(c);
-   commit(()=>{if(!S.classes.includes(cc))S.classes.push(cc);if(p){p.name=n;p.cls=cc}else{const f=$('#pf',r).checked;w.players.push({id:uid(),name:n,cls:cc,a:w.days.map(d=>f?d.m:0),l:w.days.map(()=>0)})}});closeDlg();toast(p?'Jogador atualizado':`${n} adicionado em ${cc}`)};
+   commit(()=>{if(!S.classes.includes(cc))S.classes.push(cc);if(p)updateMemberAllWeeks(p.id,n,cc);else{if(allMembers().some(x=>norm(x.name)===norm(n)))return toast(`Já existe membro "${n}"`);const id=addMemberAllWeeks(n,cc);if($('#pf',r).checked){const np=w.players.find(x=>x.id===id);if(np)np.a=w.days.map(d=>d.m)}}});closeDlg();toast(p?'Membro atualizado':`${n} adicionado em ${S.weeks.length} semana(s)`)};
   $('#pok',r).onclick=ok;r.querySelectorAll('#pn,#pc').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')ok()}));
-  if(p)$('#pdel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}commit(()=>{w.players=w.players.filter(x=>x.id!==p.id)});closeDlg();toast(`${p.name} removido — Ctrl+Z desfaz`)};
+  if(p)$('#pdel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}commit(()=>removeMemberAllWeeks(p.id));closeDlg();toast(`${p.name} removido da guild — Ctrl+Z desfaz`)};
  });
 }
 function weekDlg(){
  const w=W();
- const dr=(d,i)=>`<div class="drow" data-i="${i}"><input class="in dn2" value="${esc(d.n)}" aria-label="Nome do dia" maxlength="12"><input class="in dm" type="number" min="1" max="20" value="${d.m}" aria-label="Raids no dia"><button class="btn sm drm" type="button">Remover</button></div>`;
- openDlg(`<h2>Editar semana</h2><label class="fld">Nome da semana<input class="in" id="wl" value="${esc(w.label)}" maxlength="60"></label><h3>Dias de raid</h3><p class="hint">Nome do dia e quantas raids teve. Remover um dia apaga as marcações dele.</p><div id="dl">${w.days.map(dr).join('')}</div><button class="btn" id="dadd" type="button">+ Adicionar dia</button><div class="dact"><button class="btn dng" id="wdel"${S.weeks.length<2?' disabled title="Precisa ter pelo menos uma semana"':''}>Excluir semana</button><span class="sp"></span><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="wok">Aplicar</button></div>`,r=>{
+ const dr=(d,i)=>`<div class="drow" data-i="${i}" data-kind="${d.kind||'raid'}"><input class="in dn2" value="${esc(d.n)}" aria-label="Nome do dia" maxlength="12"><select class="in dk" aria-label="Tipo"><option value="raid"${d.kind!=='event'?' selected':''}>Raid</option><option value="event"${d.kind==='event'?' selected':''}>Evento</option></select><input class="in dm" type="number" min="1" max="20" value="${d.m}" aria-label="Qtd. raids"${d.kind==='event'?' disabled':''}><input class="in dnm" value="${esc(d.name||'')}" placeholder="Nome do evento" maxlength="40"${d.kind==='event'?'':' hidden'}><button class="btn sm drm" type="button">Remover</button></div>`;
+ openDlg(`<h2>Editar semana</h2><style>.drow{grid-template-columns:minmax(0,1fr) 90px 70px minmax(0,1fr) auto;gap:6px}.drow[data-kind="event"] .dm{display:none}</style><label class="fld">Nome da semana<input class="in" id="wl" value="${esc(w.label)}" maxlength="60"></label><h3>Dias da semana</h3><p class="hint">Marca o tipo (Raid = 6 pips, Evento = 1 checkbox). Remover um dia apaga as marcações dele.</p><div id="dl">${w.days.map(dr).join('')}</div><button class="btn" id="dadd" type="button">+ Adicionar dia</button><div class="dact"><button class="btn dng" id="wdel"${S.weeks.length<2?' disabled title="Precisa ter pelo menos uma semana"':''}>Excluir semana</button><span class="sp"></span><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="wok">Aplicar</button></div>`,r=>{
   $('#dl',r).addEventListener('click',e=>{const b=e.target.closest('.drm');if(b)b.closest('.drow').remove()});
-  $('#dadd',r).onclick=()=>{const used=[...r.querySelectorAll('.dn2')].map(x=>x.value);const n=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].find(x=>!used.includes(x))||'Dia';$('#dl',r).insertAdjacentHTML('beforeend',dr({n,m:4},-1))};
+  $('#dl',r).addEventListener('change',e=>{const s=e.target.closest('.dk');if(!s)return;const row=s.closest('.drow'),isEv=s.value==='event';row.dataset.kind=s.value;row.querySelector('.dm').disabled=isEv;if(isEv)row.querySelector('.dm').value=1;else if(+row.querySelector('.dm').value<2)row.querySelector('.dm').value=6;row.querySelector('.dnm').hidden=!isEv});
+  $('#dadd',r).onclick=()=>{const used=[...r.querySelectorAll('.dn2')].map(x=>x.value);const n=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].find(x=>!used.includes(x))||'Dia';$('#dl',r).insertAdjacentHTML('beforeend',dr({n,m:6,kind:'raid',name:''},-1))};
   $('#wdel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para excluir';return}commit(()=>{S.weeks=S.weeks.filter(x=>x.id!==w.id);if(S.cur===w.id)S.cur=S.weeks[S.weeks.length-1].id});closeDlg();toast('Semana excluída — Ctrl+Z desfaz')};
   $('#wok',r).onclick=()=>{const rows=[...r.querySelectorAll('.drow')];if(!rows.length)return toast('Precisa de pelo menos um dia');
-   const nd=rows.map(x=>({oi:+x.dataset.i,n:$('.dn2',x).value.trim().slice(0,12)||'Dia',m:Math.max(1,Math.min(20,Math.round(+$('.dm',x).value||1)))}));
+   const nd=rows.map(x=>{const kind=$('.dk',x).value==='event'?'event':'raid';const m=kind==='event'?1:Math.max(1,Math.min(20,Math.round(+$('.dm',x).value||1)));return{oi:+x.dataset.i,n:$('.dn2',x).value.trim().slice(0,12)||'Dia',m,kind,name:kind==='event'?$('.dnm',x).value.trim().slice(0,40):''}});
    const keptDays=new Set(nd.filter(d=>d.oi>=0).map(d=>d.oi));
    const dayRemap=new Map();nd.forEach((d,ni)=>{if(d.oi>=0)dayRemap.set(d.oi,ni)});
-   commit(()=>{w.label=$('#wl',r).value.trim()||w.label;w.players.forEach(p=>{p.a=nd.map(d=>d.oi>=0?Math.min(p.a[d.oi]||0,d.m):0);p.l=nd.map(d=>d.oi>=0?(p.l[d.oi]||0):0)});w.days=nd.map(d=>({n:d.n,m:d.m}));w.events=w.events.filter(ev=>keptDays.has(ev.day)).map(ev=>({...ev,day:dayRemap.get(ev.day)}))});closeDlg();toast('Semana atualizada')};
+   commit(()=>{w.label=$('#wl',r).value.trim()||w.label;w.players.forEach(p=>{p.a=nd.map(d=>d.oi>=0?Math.min(p.a[d.oi]||0,d.m):0);p.l=nd.map(d=>d.oi>=0?(p.l[d.oi]||0):0);p.st=nd.map(d=>d.oi>=0?((p.st||[])[d.oi]||null):null)});w.days=nd.map(d=>({n:d.n,m:d.m,kind:d.kind,name:d.name}));w.events=w.events.filter(ev=>keptDays.has(ev.day)).map(ev=>({...ev,day:dayRemap.get(ev.day)}))});closeDlg();toast('Semana atualizada')};
  });
 }
 function newWeekDlg(){
  const w=W();
  openDlg(`<h2>Nova semana</h2><label class="fld">Nome<input class="in" id="nl" value="${esc(uniqLabel(monday()))}" maxlength="60"></label><label class="opt"><input type="radio" name="nm" value="copy" checked> Mesmo elenco e mesmos dias de “${esc(w.label)}”, com presença zerada</label><label class="opt"><input type="radio" name="nm" value="empty"> Semana vazia (mesmos dias, sem jogadores)</label><div class="dact"><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="nok">Criar semana</button></div>`,r=>{
   $('#nok',r).onclick=()=>{const copyR=$('input[name=nm]:checked',r).value==='copy',id=uid();
-   commit(()=>{S.weeks.push({id,label:$('#nl',r).value.trim()||monday(),days:w.days.map(d=>({n:d.n,m:d.m})),players:copyR?w.players.map(p=>({id:uid(),name:p.name,cls:p.cls,a:w.days.map(()=>0),l:w.days.map(()=>0)})):[],events:[]});S.cur=id;ui.wk=id});closeDlg();toast('Semana criada')};
+   commit(()=>{S.weeks.push({id,label:$('#nl',r).value.trim()||monday(),days:w.days.map(d=>({n:d.n,m:d.m,kind:d.kind||'raid',name:d.name||''})),players:copyR?w.players.map(p=>({id:p.id,name:p.name,cls:p.cls,a:w.days.map(()=>0),l:w.days.map(()=>0),st:w.days.map(()=>null)})):[],events:[]});S.cur=id;ui.wk=id;ui.lp.wk=id;ui.lp.day=0;ui.lp.ym=null});closeDlg();toast('Semana criada')};
  });
 }
 function importDlg(){
@@ -547,7 +625,7 @@ function importDlg(){
   $('#it',r).addEventListener('input',e=>{res=parseTxt(e.target.value);$('#iok',r).disabled=!res;$('#ip',r).textContent=res?`Reconhecidos ${res.players.length} jogadores em ${new Set(res.players.map(p=>p.cls)).size} classes · `+res.days.map(d=>`${d.n} ${d.m} raids`).join(' · '):'Ainda não reconheci nenhum jogador nesse texto.'});
   r.querySelectorAll('input[name=im]').forEach(x=>x.addEventListener('change',()=>{$('#ilw',r).hidden=$('input[name=im]:checked',r).value!=='new'}));
   $('#iok',r).onclick=()=>{if(!res)return;const rep=$('input[name=im]:checked',r).value==='rep';
-   commit(()=>{res.classes.forEach(c=>{if(!S.classes.includes(c))S.classes.push(c)});if(rep){w.days=res.days;w.players=res.players}else{const id=uid();S.weeks.push({id,label:$('#il',r).value.trim()||monday(),days:res.days,players:res.players});S.cur=id;ui.wk=id}});
+   commit(()=>{res.classes.forEach(c=>{if(!S.classes.includes(c))S.classes.push(c)});if(rep){w.days=res.days;w.players=res.players}else{const id=uid();S.weeks.push({id,label:$('#il',r).value.trim()||monday(),days:res.days,players:res.players,events:[]});S.cur=id;ui.wk=id;ui.lp.wk=id;ui.lp.day=0;ui.lp.ym=null}unifyMemberIds()});
    closeDlg();toast(`Importados ${res.players.length} jogadores`)};
  });
 }
@@ -573,6 +651,7 @@ document.addEventListener('click',e=>{
   case'dayall':if(!p)return;commit(()=>{p.a[d]=(p.a[d]||0)<w.days[d].m?w.days[d].m:0});refocus(rs);break;
   case'lowp':if(!p)return;commit(()=>{p.l[d]=Math.min(99,(p.l[d]||0)+1)});refocus(rs);break;
   case'lowm':if(!p||!p.l[d])return;commit(()=>{p.l[d]--});refocus(rs);break;
+  case'st':{if(!p)return;const cyc=[null,'ok','afk','off','offline'],cur=(p.st||[])[d]||null,nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];commit(()=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);p.st[d]=nx});refocus(rs);break}
   case'edit':if(p)playerDlg(p);break;
   case'add':playerDlg(null,ui.cls);break;
   case'addin':playerDlg(null,b.dataset.cls);break;
@@ -588,22 +667,27 @@ document.addEventListener('click',e=>{
   case'find':ui.tab='pres';ui.q=b.dataset.v;ui.cls='';ui.flt='all';render();$('#q').value=ui.q;$('#list').scrollIntoView({behavior:'smooth',block:'start'});break;
   case'tab':ui.tab=b.dataset.v;render();break;
   case'lpkind':ui.lp.kind=b.dataset.v;renderLp();break;
-  case'caldate':{const iso=b.dataset.d,[y,mo,dd]=iso.split('-').map(Number),dt=new Date(y,mo-1,dd),m=findWeekForDate(dt);if(m){ui.lp.wk=m.wk;ui.lp.day=m.day;renderLp()}break}
+  case'caldate':{const iso=b.dataset.d,[y,mo,dd]=iso.split('-').map(Number),dt=new Date(y,mo-1,dd),m=findWeekForDate(dt);if(m){ui.wk=m.wk;ui.lp.wk=m.wk;ui.lp.day=m.day;renderLp();const sel=$('#wk');if(sel)sel.value=m.wk}break}
   case'calprev':{if(--ui.lp.ym.m<0){ui.lp.ym.m=11;ui.lp.ym.y--}renderLp();break}
   case'calnext':{if(++ui.lp.ym.m>11){ui.lp.ym.m=0;ui.lp.ym.y++}renderLp();break}
-  case'caltoday':{const t=new Date();ui.lp.ym={y:t.getFullYear(),m:t.getMonth()};const m=findWeekForDate(t);if(m){ui.lp.wk=m.wk;ui.lp.day=m.day}renderLp();break}
+  case'caltoday':{const t=new Date();ui.lp.ym={y:t.getFullYear(),m:t.getMonth()};const m=findWeekForDate(t);if(m){ui.wk=m.wk;ui.lp.wk=m.wk;ui.lp.day=m.day}renderLp();break}
   case'lpapply':lpApply();render();break;
   case'lpclr':ui.lp.txt='';renderLp();break;
   case'evedit':{const w=W(),ev=w.events.find(x=>x.id===b.dataset.id);if(ev)eventDlg(ev);break}
   case'evdel':{const w=W(),ev=w.events.find(x=>x.id===b.dataset.id);if(!ev)return;const nm=ev.name;commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id)});toast(`Evento "${nm}" removido — Ctrl+Z desfaz`);break}
   case'evadd':eventDlg(null);break;
+  case'evst':{const w2=W(),ev=w2.events.find(x=>x.id===b.dataset.eid);if(!ev)return;const pid=b.dataset.pid,cyc=['ok','afk','off'],cur=ev.status?.[pid]||'ok',nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];commit(()=>{if(!ev.status)ev.status={};ev.status[pid]=nx});break}
+  case'memadd':memberDlg(null);break;
+  case'memedit':{const m=allMembers().find(x=>x.id===b.dataset.id);if(m)memberDlg(m);break}
+  case'memdel':{const m=allMembers().find(x=>x.id===b.dataset.id);if(!m)return;commit(()=>removeMemberAllWeeks(m.id));toast(`${m.name} removido da guild — Ctrl+Z desfaz`);break}
  }
 });
 document.addEventListener('change',e=>{
  const t=e.target,a=t.dataset&&t.dataset.a;
  if(t.matches('.nm')){const row=t.closest('.row'),p=W().players.find(x=>x.id===row.dataset.id),v=t.value.trim();if(p&&v&&v!==p.name)commit(()=>{p.name=v.slice(0,40)});else if(p)t.value=p.name}
  else if(t.id==='gname'){const v=t.value.trim()||'Presença de Raid';if(v!==S.title)commit(()=>{S.title=v})}
- else if(t.id==='wk'){ui.wk=t.value;render()}
+ else if(t.id==='wk'){ui.wk=t.value;ui.lp.wk=t.value;ui.lp.day=0;ui.lp.ym=null;render()}
+ else if(a==='lpwk'){ui.wk=t.value;ui.lp.wk=t.value;ui.lp.day=0;ui.lp.ym=null;render()}
  else if(t.id==='fc'){ui.cls=t.value;render()}
  else if(t.id==='so'){ui.sort=t.value;render()}
 });
@@ -613,6 +697,7 @@ document.addEventListener('input',e=>{
  else if(a==='lpname'){ui.lp.name=t.value}
 });
 $('#q').addEventListener('input',e=>{ui.q=e.target.value;renderList()});
+document.addEventListener('input',e=>{if(e.target.id==='mq'){ui.mq=e.target.value;renderMembers()}});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#ov').hidden){closeDlg();return}
  if(e.key==='Enter'&&e.target.matches('.nm,.gname')){e.target.blur();return}
