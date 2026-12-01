@@ -438,6 +438,30 @@ function renderLp(){
    ${hits.length&&L.kind==='raid'&&selDate?`<p class="hint" style="color:var(--low);font-weight:600">⚠ ${absent} jogador(es) sem presença nessa raid.</p>`:''}
   </div></div>`;
 }
+function recomputeDay(w,di){
+ const d=w.days[di];if(!d||d.kind!=='event')return;
+ const dayEvs=w.events.filter(e=>e.day===di);
+ w.players.forEach(p=>{
+  if(!Array.isArray(p.st))p.st=w.days.map(()=>null);
+  const okAny=dayEvs.some(e=>e.present.includes(p.id)&&(e.status?.[p.id]||'ok')==='ok');
+  const inAny=dayEvs.some(e=>e.present.includes(p.id));
+  p.a[di]=okAny?1:0;
+  p.st[di]=okAny?'ok':inAny?'afk':'offline';
+ });
+}
+function setDayStatusForEvent(w,di,pid,nx){
+ const dayEvs=w.events.filter(e=>e.day===di);
+ dayEvs.forEach(e=>{
+  if(!e.status)e.status={};
+  if(nx==='none'||nx==='offline'||nx===null){
+   e.present=e.present.filter(x=>x!==pid);delete e.status[pid];
+  } else {
+   if(!e.present.includes(pid))e.present.push(pid);
+   e.status[pid]=nx==='off'?'off':nx;
+  }
+ });
+ recomputeDay(w,di);
+}
 function lpApply(){
  const L=ui.lp,w=S.weeks.find(x=>x.id===L.wk);if(!w)return toast('Semana não encontrada');
  const d=w.days[L.day];if(!d)return toast('Dia inválido');
@@ -446,7 +470,7 @@ function lpApply(){
  const hitIds=new Set(hits.map(p=>p.id));
  commit(()=>{
   if(L.kind==='raid'){if(d.kind!=='raid'){d.kind='raid';if(d.m<2)d.m=6}d.name='';const M=d.m;w.players.forEach(p=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);p.a[L.day]=hitIds.has(p.id)?M:0;p.st[L.day]=hitIds.has(p.id)?'ok':'offline'})}
-  else{const name=(L.name||'').trim();d.kind='event';d.m=1;d.name=name;const present=[...hitIds],status={};present.forEach(id=>{status[id]='ok'});const evName=name||`Evento ${w.events.filter(ev=>ev.day===L.day).length+1}`;const existing=w.events.find(ev=>ev.day===L.day&&norm(ev.name)===norm(evName));if(existing){existing.present=present;existing.status=status}else{w.events.push({id:uid(),day:L.day,name:evName,present,status})}const dayEvs=w.events.filter(ev=>ev.day===L.day);w.players.forEach(p=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);const okAny=dayEvs.some(e=>e.present.includes(p.id)&&(e.status?.[p.id]||'ok')==='ok');const inAny=dayEvs.some(e=>e.present.includes(p.id));p.a[L.day]=okAny?1:0;p.st[L.day]=okAny?'ok':inAny?'afk':'offline'})}
+  else{const name=(L.name||'').trim();d.kind='event';d.m=1;d.name=name;const present=[...hitIds],status={};present.forEach(id=>{status[id]='ok'});const evName=name||`Evento ${w.events.filter(ev=>ev.day===L.day).length+1}`;const existing=w.events.find(ev=>ev.day===L.day&&norm(ev.name)===norm(evName));if(existing){existing.present=present;existing.status=status}else{w.events.push({id:uid(),day:L.day,name:evName,present,status})}recomputeDay(w,L.day)}
  });
  L.txt='';L.name='';
  toast(L.kind==='raid'?`Raid aplicada em ${d.n}: ${hits.length} presentes, ${w.players.length-hits.length} faltas`:`Evento "${(L.name||'').trim()||'Evento'}" registrado em ${d.n}: ${hits.length} presentes`);
@@ -494,8 +518,8 @@ function eventDlg(ev){
   $('#el',r).addEventListener('change',e=>{if(e.target.type==='checkbox'){const sel=e.target.closest('label').querySelector('select');if(sel)sel.disabled=!e.target.checked}upd()});
   $('#eall',r).onclick=()=>{r.querySelectorAll('#el input[type=checkbox]').forEach(c=>{c.checked=true;const sel=c.closest('label').querySelector('select');if(sel)sel.disabled=false});upd()};
   $('#enone',r).onclick=()=>{r.querySelectorAll('#el input[type=checkbox]').forEach(c=>{c.checked=false;const sel=c.closest('label').querySelector('select');if(sel)sel.disabled=true});upd()};
-  $('#eok',r).onclick=()=>{const name=$('#en',r).value.trim()||'Evento',day=+$('#ed',r).value;const present=[],status={};r.querySelectorAll('#el label').forEach(lb=>{const cb=lb.querySelector('input[type=checkbox]'),sel=lb.querySelector('select');if(cb.checked){present.push(cb.value);status[cb.value]=sel.value}});commit(()=>{if(isNew)w.events.push({id:cur.id,day,name,present,status});else Object.assign(ev,{name,day,present,status})});closeDlg();toast(isNew?`Evento "${name}" criado`:'Evento atualizado')};
-  if(!isNew)$('#edel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id)});closeDlg();toast(`Evento "${ev.name}" removido — Ctrl+Z desfaz`)};
+  $('#eok',r).onclick=()=>{const name=$('#en',r).value.trim()||'Evento',day=+$('#ed',r).value;const present=[],status={};r.querySelectorAll('#el label').forEach(lb=>{const cb=lb.querySelector('input[type=checkbox]'),sel=lb.querySelector('select');if(cb.checked){present.push(cb.value);status[cb.value]=sel.value}});const oldDay=isNew?null:ev.day;commit(()=>{if(isNew)w.events.push({id:cur.id,day,name,present,status});else Object.assign(ev,{name,day,present,status});recomputeDay(w,day);if(oldDay!=null&&oldDay!==day)recomputeDay(w,oldDay)});closeDlg();toast(isNew?`Evento "${name}" criado`:'Evento atualizado')};
+  if(!isNew)$('#edel',r).onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Clique de novo para remover';return}const dy=ev.day;commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id);recomputeDay(w,dy)});closeDlg();toast(`Evento "${ev.name}" removido — Ctrl+Z desfaz`)};
  });
 }
 function renderStatus(){
@@ -620,7 +644,7 @@ function allMembers(){
 }
 function addMemberAllWeeks(name,cls){const id=uid();S.weeks.forEach(w=>{if(w.players.some(p=>p.id===id))return;w.players.push({id,name,cls,a:w.days.map(()=>0),l:w.days.map(()=>0),st:w.days.map(()=>null)})});return id}
 function updateMemberAllWeeks(id,name,cls){S.weeks.forEach(w=>{w.players.forEach(p=>{if(p.id===id){p.name=name;p.cls=cls}})})}
-function removeMemberAllWeeks(id){S.weeks.forEach(w=>{w.players=w.players.filter(p=>p.id!==id);w.events.forEach(ev=>{ev.present=ev.present.filter(x=>x!==id)})})}
+function removeMemberAllWeeks(id){S.weeks.forEach(w=>{w.players=w.players.filter(p=>p.id!==id);w.events.forEach(ev=>{ev.present=ev.present.filter(x=>x!==id);if(ev.status)delete ev.status[id]})})}
 
 let lastF=null;
 function openDlg(html,init){lastF=document.activeElement;const d=$('#dlg');d.innerHTML=html;$('#ov').hidden=false;init&&init(d);const f=d.querySelector('input:not([type=radio]):not([type=checkbox]):not([type=file]),textarea');(f||d.querySelector('.pri')||d).focus()}
@@ -688,10 +712,30 @@ document.addEventListener('click',e=>{
  const rs=row?`.row[data-id="${CSS.escape(row.dataset.id)}"] [data-a="${a}"][data-d="${d}"]`:'';
  switch(a){
   case'pip':if(!p)return;commit(()=>{p.a[d]=p.a[d]===i+1?i:i+1});refocus(rs+`[data-i="${i}"]`);break;
-  case'dayall':if(!p)return;commit(()=>{p.a[d]=(p.a[d]||0)<w.days[d].m?w.days[d].m:0});refocus(rs);break;
+  case'dayall':if(!p)return;commit(()=>{
+   if(w.days[d].kind==='event'){
+    const dayEvs=w.events.filter(e=>e.day===d);
+    const anyIn=dayEvs.some(e=>e.present.includes(p.id));
+    setDayStatusForEvent(w,d,p.id,anyIn?'offline':'ok');
+   } else {
+    p.a[d]=(p.a[d]||0)<w.days[d].m?w.days[d].m:0;
+   }
+  });refocus(rs);break;
   case'lowp':if(!p)return;commit(()=>{p.l[d]=Math.min(99,(p.l[d]||0)+1)});refocus(rs);break;
   case'lowm':if(!p||!p.l[d])return;commit(()=>{p.l[d]--});refocus(rs);break;
-  case'st':{if(!p)return;const cyc=[null,'ok','afk','off','offline'],cur=(p.st||[])[d]||null,nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];commit(()=>{if(!Array.isArray(p.st))p.st=w.days.map(()=>null);p.st[d]=nx});refocus(rs);break}
+  case'st':{if(!p)return;
+   commit(()=>{
+    if(!Array.isArray(p.st))p.st=w.days.map(()=>null);
+    if(w.days[d].kind==='event'){
+     const cyc=['ok','afk','offline'],cur=(p.st||[])[d];
+     const idx=cyc.indexOf(cur);
+     const nx=cyc[(idx<0?0:(idx+1)%cyc.length)];
+     setDayStatusForEvent(w,d,p.id,nx);
+    } else {
+     const cyc=[null,'ok','afk','off','offline'],cur=(p.st||[])[d]||null;
+     p.st[d]=cyc[(cyc.indexOf(cur)+1)%cyc.length];
+    }
+   });refocus(rs);break}
   case'edit':if(p)playerDlg(p);break;
   case'add':playerDlg(null,ui.cls);break;
   case'addin':playerDlg(null,b.dataset.cls);break;
@@ -716,27 +760,22 @@ document.addEventListener('click',e=>{
   case'lpcopy':copy(PROMPT_IA);break;
   case'evpip':{
    const eid=b.dataset.eid,pid=b.dataset.pid,w2=W();
-   const ev=w2.events.find(x=>x.id===eid),player=w2.players.find(x=>x.id===pid);
-   if(!ev||!player)return;
+   const ev=w2.events.find(x=>x.id===eid);
+   if(!ev)return;
    const inEv=ev.present.includes(pid),curSt=inEv?(ev.status?.[pid]||'ok'):'none';
    const nx={none:'ok',ok:'afk',afk:'none'}[curSt];
    commit(()=>{
     if(!ev.status)ev.status={};
     if(nx==='none'){ev.present=ev.present.filter(x=>x!==pid);delete ev.status[pid]}
     else{if(!ev.present.includes(pid))ev.present.push(pid);ev.status[pid]=nx}
-    const dayEvs=w2.events.filter(x=>x.day===ev.day);
-    const okAny=dayEvs.some(e=>e.present.includes(pid)&&(e.status?.[pid]||'ok')==='ok');
-    const inAny=dayEvs.some(e=>e.present.includes(pid));
-    player.a[ev.day]=okAny?1:0;
-    if(!Array.isArray(player.st))player.st=w2.days.map(()=>null);
-    player.st[ev.day]=okAny?'ok':inAny?'afk':'offline';
+    recomputeDay(w2,ev.day);
    });
    break;
   }
   case'evedit':{const w=W(),ev=w.events.find(x=>x.id===b.dataset.id);if(ev)eventDlg(ev);break}
-  case'evdel':{const w=W(),ev=w.events.find(x=>x.id===b.dataset.id);if(!ev)return;const nm=ev.name;commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id)});toast(`Evento "${nm}" removido — Ctrl+Z desfaz`);break}
+  case'evdel':{const w=W(),ev=w.events.find(x=>x.id===b.dataset.id);if(!ev)return;const nm=ev.name,dy=ev.day;commit(()=>{w.events=w.events.filter(x=>x.id!==ev.id);recomputeDay(w,dy)});toast(`Evento "${nm}" removido — Ctrl+Z desfaz`);break}
   case'evadd':eventDlg(null);break;
-  case'evst':{const w2=W(),ev=w2.events.find(x=>x.id===b.dataset.eid);if(!ev)return;const pid=b.dataset.pid,cyc=['ok','afk','off'],cur=ev.status?.[pid]||'ok',nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];commit(()=>{if(!ev.status)ev.status={};ev.status[pid]=nx});break}
+  case'evst':{const w2=W(),ev=w2.events.find(x=>x.id===b.dataset.eid);if(!ev)return;const pid=b.dataset.pid,cyc=['ok','afk','off'],cur=ev.status?.[pid]||'ok',nx=cyc[(cyc.indexOf(cur)+1)%cyc.length];commit(()=>{if(!ev.status)ev.status={};ev.status[pid]=nx;recomputeDay(w2,ev.day)});break}
   case'memadd':memberDlg(null);break;
   case'memedit':{const m=allMembers().find(x=>x.id===b.dataset.id);if(m)memberDlg(m);break}
   case'memdel':{const m=allMembers().find(x=>x.id===b.dataset.id);if(!m)return;commit(()=>removeMemberAllWeeks(m.id));toast(`${m.name} removido da guild — Ctrl+Z desfaz`);break}
